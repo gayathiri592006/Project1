@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Delicious handmade momos. Order veg and non-veg momos online.">
+    <title>Car rental</title>
+    <link rel="icon" href="momo.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <style>
+    :root {
+    --primary-color: #0a527b;   
+    --secondary-color: #90cdb6; 
+    --accent-color: #6a1b9a;   
+    --light-color: #ffffff;
+    --dark-color: #0b3d91;
+    --hover-color: #0097a7;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', Helvetica, sans-serif;
+    background: var(--secondary-color);
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+
+.navbar-header {
+    background: var(--primary-color);
+    color: var(--light-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.site-branding h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.2rem;
+    color: var(--light-color);
+}
+
+.site-branding p {
+    font-size: 0.9rem;
+    color: var(--light-color);
+    font-style: italic;
+}
+
+.navbar {
+    flex-grow: 1;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    justify-content: flex-end;
+}
+
+.nav-list li a {
+    text-decoration: none;
+    color: var(--light-color);
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: 0.3s;
+    position: relative;
+}
+
+.nav-list li a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 3px;
+    background: var(--secondary-color);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-radius: 2px;
+    transition: width 0.3s;
+}
+
+.nav-list li a:hover::after {
+    width: 100%;
+}
+
+.nav-list li a:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.container {
+    padding: 2rem;
+}
+
+
+.card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.card {
+    background: var(--light-color);
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+      flex: 1 1 250px; 
+      /* grow | shrink | base width flexible card with minimum width of 250px */
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card h3 {
+    color: var(--accent-color);
+    margin: 1rem 0 0.5rem;
+}
+
+.card p {
+    margin: 0.5rem 1rem 1rem;
+}
+
+.price {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+
+.order-form {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--light-color);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.order-form p {
+    margin-bottom: 1rem;
+}
+
+/* Labels for radio & checkboxes */
+.order-form label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem; 
+    margin-right: 1rem; 
+    cursor: pointer;
+       line-height: 1; 
+}
+
+.order-form input[type="radio"],
+.order-form input[type="checkbox"] {
+    margin: 0; 
+    vertical-align: middle;
+}
+
+
+.order-form input,
+.order-form select,
+.order-form textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-top: 0.3rem;
+    transition: 0.3s;
+    font-size: 1rem;
+}
+
+.order-form input:focus,
+.order-form select:focus,
+.order-form textarea:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 8px rgba(106,27,154,0.3);
+    outline: none;
+}
+
+
+.order-form .btn {
+    padding: 0.7rem 1.4rem;
+    border-radius: 6px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-right: 0.5rem;
+}
+
+.order-form .btn.primary {
+    background: var(--accent-color);
+    color: var(--light-color);
+}
+
+.order-form .btn.secondary {
+    background: #ccc;
+    color: var(--dark-color);
+}
+
+.order-form .btn:hover {
+    opacity: 0.9;
+}
+
+
+
+.site-footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: var(--primary-color);
+    color: var(--light-color);
+}
+
+
+@media(max-width: 768px) {
+    .nav-list {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .navbar-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+
+   
+    <header class="navbar-header">
+        <div class="navbar-container">
+         
+            <div class="site-branding">
+                <h1>Affordable Car Rental</h1>
+               
+            </div>
+
+        
+            <nav class="navbar">
+                <ul class="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="index.html">Order Now</a></li>
+                    <li><a href="signup.html">Signup</a></li>
+                    <li><a href="order.html">Place order</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+ 
+    <main class="container">
+<marquee> <p><em>Low price-Mileage saver-Fuel efficient</em></p></marquee>
+       
+        <section id="Home">
+            <h2>Our Home</h2>
+
+            <div class="card-grid">
+                <article class="card">
+                    <img src="https://images.drivespark.com/img/2024/10/tata-punch-adventure-cover-jpg-1730269268830_1730269276776-1200x675.jpg" alt="Tata punch">
+                    <h3>Tata punch</h3>
+                    <p>This car is smooth to drive and fuel saving.</p>
+                    <p class="price">Rs.1500</p>
+                </article>
+                <article class="card">
+                    <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/102663/baleno-exterior-right-front-three-quarter-69.png?isig=0&q=80" alt="Maruti Baleno">
+                    <h3>Maruti Baleno</h3>
+                    <p>Offering a fuel efficient and comfortable ride.</p>
+                    <p class="price">Rs.1400</p>
+                </article>
+                <article class="card">
+                    <img src="https://imgd.aeplcdn.com/370x208/n/nojffsa_1464522.jpg?q=80" alt="Toyota Glanza">
+                    <h3>Toyota Glanza</h3>
+                    <p>It offers a smooth and comfortable driving,perfect for highway rides .</p>
+                    <p class="price">Rs.1600</p>
+                </article>
+                <article class="card">
+                    <img src="https://images.netdirector.co.uk/gforces-auto/image/upload/w_372,h_279,dpr_2.0,q_auto,c_fill,f_auto,fl_lossy/auto-client/d03a6dbb79acf72231f0a090e9f3b930/2023_bmw_mena_x6_jump_cycle_mobile.jpg" alt="BMW">
+                    <h3>BMW</h3>
+                    <p>Luxurious and powerful engine offering a smooth </p>
+                    <p class="price">Rs.7000</p>
+                </article>
+                <article class="card">
+                    <img src="https://stimg.cardekho.com/images/carexteriorimages/930x620/Hyundai/Venue/12694/1763035052031/front-left-side-47.jpg" alt="Hyundai">
+                    <h3>Hyundai</h3>
+                    <p>Smooth and comfortable ride.</p>
+                    <p class="price">Rs.1600</p>
+                </article>
+                
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About Us</h2>
+            <p>
+                <strong>Car rental</strong>
+            </p>
+                   <p>A car  designed primarily for transporting people and their belongings. Cars come in various types and sizes, ranging from small, fuel-efficient hatchbacks to large SUVs and luxury vehicles. They are powered by petrol, diesel, CNG, or electricity and are equipped with features that provide comfort, convenience, and safety, such as air conditioning, power steering, airbags, and infotainment systems. Cars are widely used for daily commuting, family trips, business travel, and leisure, making them an essential part of modern life. The development of cars has revolutionized transportation by offering mobility, independence, and ease of travel over short and long distances.</p>
+        </section>
+
+      
+        <section id="order">
+            <h2>Order rental car</h2>
+            <form class="order-form">
+                <p>
+                    Customer Name:
+                    <input type="text" placeholder="Enter your name" required>
+                </p>
+                <p>
+                    Email:
+                    <input type="email" placeholder="Enter your email" required>
+                </p>
+                <p>
+                    Mobile Number:
+                    <input type="tel" placeholder="Enter mobile number" required>
+                </p>
+                <p>
+                    Select Cars:
+                    <select required>
+                        <option disabled selected hidden>Choose car</option>
+                        <option>Tata punch</option>
+                        <option>Maruti Baleno</option>
+                        <option>Toyota Glanza</option>
+                        <option>BMW</option>
+                        <option>Hyundai</option>
+                    
+                    </select>
+                </p>
+                <p>
+                    Rental Duration:
+                    <input type="number" min="1" placeholder="Enter rent duration" required>
+                </p>
+               <p>
+    Payment Method:
+    <label><input type="radio" name="payment" value="card" required>Card</label>
+    <label><input type="radio" name="payment" value="upi">UPI</label>
+    <label><input type="radio" name="payment" value="cash">Cash</label>
+</p>
+
+
+
+                <p>
+                    Delivery Address:
+                    <textarea placeholder="Enter delivery address" required></textarea>
+                </p>
+                <p>
+                    Feedback / Instructions:
+                    <textarea placeholder="Additional instructions"></textarea>
+                </p>
+                <p>
+                    <button class="btn primary">Place Order</button>
+                    <button type="reset" class="btn secondary">Cancel</button>
+                </p>
+            </form>
+        </section>
+    </main>
+  
+    <footer id="contact" class="site-footer">
+        <p>Contact: car rental@mail.com</p>
+        <p>&copy; 2025 car rental. All rights reserved.</p>
+        <p>Made with &lt;3 for car lovers</p>
+    </footer>
+
+</body>
+</html>
